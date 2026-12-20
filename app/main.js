@@ -194,7 +194,9 @@ const shortcuts = new LocalCommands();
 // actual input and capture, including native Wayland clients.
 // GNOME does the same through its desktop portal.
 const compositor = Boolean(driver.hypr || driver.gnome);
-if (compositor) app.commandLine.appendSwitch("ozone-platform", "x11");
+// Hyprland runs this app natively on Wayland: forcing XWayland leaves the
+// window unmapped on Hyprland 0.57 + Electron 45. GNOME still needs X11.
+if (driver.gnome) app.commandLine.appendSwitch("ozone-platform", "x11");
 // Electron selects Wayland or X11 before running this file. Let the GNOME
 // relaunch pass the original environment to Opensky itself, once.
 const relaunch =
