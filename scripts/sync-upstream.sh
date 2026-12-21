@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Sync the hyprland-wayland fix branch with upstream OpenSky and report
 # whether upstream has absorbed the local fix.
-#   0  rebased onto origin/main - patch still needed, run repatch-release.sh
+#   0  rebased onto upstream/main - patch still needed, run repatch-release.sh
 #   10 upstream includes the fix - drop the branch and use the stock app
 #   1  upstream changed the patched code - inspect before deciding
 set -euo pipefail
@@ -12,9 +12,13 @@ cd "$(dirname "$0")/.."
   exit 2
 }
 
-git fetch origin --quiet
+# In a fork, origin is your fork and upstream is saadkamal/opensky.
+up=origin
+if git remote get-url upstream >/dev/null 2>&1; then up=upstream; fi
 
-mainjs() { git show origin/main:app/main.js; }
+git fetch "$up" --quiet
+
+mainjs() { git show "$up/main:app/main.js"; }
 
 echo "upstream ozone-platform lines:"
 mainjs | grep -n 'ozone-platform' || true
@@ -39,7 +43,7 @@ else
     verdict=absorbed          # X11 forced only for GNOME now
   fi
 fi
-if git cherry origin/main HEAD | grep '^-' >/dev/null; then
+if git cherry "$up/main" HEAD | grep '^-' >/dev/null; then
   verdict=absorbed            # upstream has an identical commit
 fi
 
@@ -52,11 +56,11 @@ EOF
   exit 10
 fi
 
-if ! git rebase origin/main; then
-  git rebase --abort
+if ! git rebase "$up/main"; then
+  git rebase --abort 2>/dev/null || true
   echo "upstream touched the patched code - inspect it, and drop the patch if it is fixed upstream" >&2
   exit 1
 fi
 
 git log --oneline -3
-echo "rebased - next: scripts/repatch-release.sh"
+echo "rebased - next: build or repatch"
