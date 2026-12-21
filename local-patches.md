@@ -46,4 +46,5 @@ Exit 1 means upstream touched the same code differently - inspect
 if the exact upstream line changed.
 
 This fork is fix-only: same name, same desktop entry, nothing rebranded.
-`origin` is Kyza/opensky; `upstream` is saadkamal/opensky.
+`origin` is Kyza/opensky; `upstream` is saadkamal/opensky. The sync rebases,
+so push the fix branch with `git push --force-with-lease`.
