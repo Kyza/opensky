@@ -23,7 +23,18 @@ passes `--password-store=gnome-libsecret`. Nothing to merge.
 
 ## Updating
 
-    git fetch origin && git log --oneline origin/main -5
-    scripts/repatch-release.sh          # downloads the latest release, re-applies the patch
+    cd ~/Projects/opensky
+    scripts/sync-upstream.sh            # fetch + rebase the fix commit onto origin/main
+    scripts/repatch-release.sh          # download the latest release, re-apply, reinstall
 
-The script refuses to install if the upstream line changed.
+`sync-upstream.sh` exits 10 when upstream already contains the fix (an
+identical commit, or `app/main.js` no longer forces XWayland on Hyprland).
+Then this fork is finished - drop it and use the stock app:
+
+    git checkout main && git pull
+
+Exit 1 means upstream touched the same code differently - inspect
+`app/main.js` before deciding. `repatch-release.sh` also refuses to install
+if the exact upstream line changed.
+
+This fork is fix-only: same name, same desktop entry, nothing rebranded.
