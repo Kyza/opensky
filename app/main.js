@@ -231,10 +231,10 @@ const packagedPrograms = (name) =>
         __dirname,
         "../vendor",
         name,
-        (mac ? "mac" : "win") + "-" + process.arch,
+        (mac ? "mac" : linux ? "linux" : "win") + "-" + process.arch,
       );
 function packagedWhisper() {
-  if (linux || process.env.OPENSKY_WHISPER_PORT) return;
+  if (process.env.OPENSKY_WHISPER_PORT) return;
   const server = new WhisperServer(packagedPrograms("whisper"));
   server.incomplete = !server.available();
   // From source, people may not have built it. An installed app always has it.

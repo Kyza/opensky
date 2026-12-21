@@ -156,7 +156,8 @@
       ],
       "extraResources": [
         "packaging/omarchy/opensky.lua",
-        "assets/icon.png"
+        "assets/icon.png",
+        { "from": "vendor/whisper/linux-x64", "to": "whisper" }
       ]
     },
     "artifactName": "Opensky-${version}-${os}-${arch}.${ext}",
