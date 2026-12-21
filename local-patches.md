@@ -24,7 +24,15 @@ passes `--password-store=gnome-libsecret`. Nothing to merge.
 ## Updating
 
     cd ~/Projects/opensky
-    scripts/sync-upstream.sh            # fetch + rebase the fix commit onto origin/main
+    scripts/sync-upstream.sh            # fetch + rebase the fix commits onto upstream/main
+
+Then install, either from a local build (preferred):
+
+    npx electron-builder --linux dir --x64
+    scripts/install-local-build.sh
+
+or by re-patching the official release tarball:
+
     scripts/repatch-release.sh          # download the latest release, re-apply, reinstall
 
 `sync-upstream.sh` exits 10 when upstream already contains the fix (an
@@ -38,3 +46,4 @@ Exit 1 means upstream touched the same code differently - inspect
 if the exact upstream line changed.
 
 This fork is fix-only: same name, same desktop entry, nothing rebranded.
+`origin` is Kyza/opensky; `upstream` is saadkamal/opensky.
